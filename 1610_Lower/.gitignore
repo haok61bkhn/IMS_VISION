@@ -1,0 +1,16 @@
+*.pyc
+*.so
+*.onnx
+Deploy_Tyche
+*.zip
+build
+dist
+DATASET
+*.exe
+WORKFLOW
+*.log
+DATA_TEMPLATE
+images
+*.mp4
+DATA
+logs

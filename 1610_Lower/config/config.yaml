@@ -1,0 +1,33 @@
+CAMERA:
+  HEIGHT: '2048'
+  INDEX: 0
+  SERIAL_NUMBER: DA6316252
+  TYPE: BAYER_RG8
+  WIDTH: '2448'
+CHANNELS:
+- - - 0
+    - 0
+    - 2446
+    - 747
+  - None
+  - None
+  - - DATA_TEMPLATE/0.png
+  - 0.5
+MODEL1: weights/burr.onnx
+MODEL2: weights/big_error.onnx
+NUM_CH: 4
+PASSWORD: 1234
+PLC:
+  BAUDRATE: '115200'
+  TIMEOUT: '0.5'
+ROI:
+  height: 2048
+  padding: 0
+  width: 2447
+  x: 0
+  y: 0
+THRESHOLD: 0.0
+TIME_SEND_PLC: 0.05
+TIME_WAITING: 40
+cb_reverse_ch: true
+num_ch: 1
