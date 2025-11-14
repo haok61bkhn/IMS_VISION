@@ -1,7 +1,7 @@
 CAMERA:
   HEIGHT: '2048'
   INDEX: 0
-  SERIAL_NUMBER: DA6316252
+  SERIAL_NUMBER: TestImage
   TYPE: BAYER_RG8
   WIDTH: '2448'
 CHANNELS:
@@ -19,9 +19,10 @@ NUM_CH: 4
 PASSWORD: 1234
 PLC:
   BAUDRATE: '115200'
+  PORT: PLC
   TIMEOUT: '0.5'
 ROI:
-  height: 2048
+  height: 748
   padding: 0
   width: 2447
   x: 0

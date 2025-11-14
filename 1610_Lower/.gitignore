@@ -10,7 +10,6 @@ DATASET
 WORKFLOW
 *.log
 DATA_TEMPLATE
-images
 *.mp4
 DATA
 logs

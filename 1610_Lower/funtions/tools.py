@@ -180,21 +180,36 @@ def save_config(config):
 
 def check_connect_plc(port, baudrate, timeout):
     try:
-        print(str(port.lower()), int(baudrate), float(timeout))
-        return PLC(str(port.lower()), int(baudrate), float(timeout))
+        print(str(port), int(baudrate), float(timeout))
+        return PLC(str(port), int(baudrate), float(timeout))
     except Exception as e:
         print(e)
         return None
     
+
+
+
 def get_main_plc_port():
+    by_id_path = "/dev/serial/by-id"
+    if not os.path.exists(by_id_path):
+        return None
+
     ports_map = {}
-    for p in serial.tools.list_ports.comports():
-        ports_map[p.device] = p.device
-    return ports_map
+    for dev in os.listdir(by_id_path):
+        full_path = os.path.join(by_id_path, dev)
+        real_dev = os.path.realpath(full_path)
+        ports_map[dev] = real_dev
+
+    for name, tty in ports_map.items():
+        # if "-if00" in name and "_D" not in name:
+            for p in serial.tools.list_ports.comports():
+                if p.device == tty:
+                    return p.device
+    return None
 
 def get_available_com_ports():
     ports = get_main_plc_port()
     if ports is None:
         return {"None": "None"}
     else:
-        return {"None": "None", **ports}
+        return {"None": "None", "PLC": ports}

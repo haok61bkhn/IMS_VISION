@@ -4,8 +4,8 @@ import copy
 import numpy as np
 from ctypes import *
 
-sys.path.append("./MvImportUbuntu")
-from .MvImportUbuntu.MvCameraControl_class import *
+sys.path.append("./MvImportOrangepi")
+from .MvImportOrangepi.MvCameraControl_class import *
 
 
 class Camera:

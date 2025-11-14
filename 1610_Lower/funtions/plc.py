@@ -21,7 +21,6 @@ class PLC:
         self.ser.flushInput()
 
     def sent_success(self):
-        print("sent_success")
         data = [self.head_tail_success[0], self.success, self.head_tail_success[1]]
         self.send(data)
 
